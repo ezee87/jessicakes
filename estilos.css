@@ -1152,7 +1152,7 @@ html.anim .revela { clip-path: inset(100% 0 0 0 round var(--radio)); }
   }
   .nota-google:hover { rotate: 0deg; }
   /* Compacta: la nota arriba, debajo las estrellas y el texto en dos líneas */
-  .nota-google { flex-direction: column; align-items: center; text-align: center; gap: .25rem; padding: .85rem .95rem .9rem; left: 30%; top: auto; bottom: -3%; }   /* abajo, a la derecha del botón */
+  .nota-google { flex-direction: column; align-items: center; text-align: center; gap: .25rem; padding: .85rem .95rem .9rem; left: 46%; top: 11%; bottom: auto; rotate: 15deg; }   /* en la esquina de «vintage», algo separada y bien inclinada */
   /* Pequeña y discreta */
   .portada .nota-google { padding: .55rem .7rem .6rem; border-radius: 12px; gap: .15rem; }
   .nota-google b { font-size: 1.4rem; line-height: 1; }
