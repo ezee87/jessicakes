@@ -1061,150 +1061,296 @@ html.anim .revela { clip-path: inset(100% 0 0 0 round var(--radio)); }
 
 /* ==========================================================================
    JESSICAKES · diseño propio (todo lo de arriba es el motor de la plantilla)
-   Idea: «pegatina retro». Naranja de su Instagram, tarjetas crema con contorno
-   vino y sombra dura fucsia (como el borde rosa del logo), bordes festoneados
-   como el piping de sus tartas y un lado gótico (galería, opiniones y pie).
+   Idea: pastelería vintage de noche, editorial y con su lado gótico.
+   - Letras: Gloock (serif de cartel antiguo) para los títulos y Cormorant
+     Garamond en cursiva para las líneas caligráficas y los acentos.
+   - Formas: esquinas rectas, líneas de 1 px en lugar de sombras, nada girado.
+   - Color: el rosa exacto del logo (#F71F6B) es el único color fuerte. Va en
+     rellenos, iconos y texto grande; el texto pequeño nunca va en rosa sobre
+     claro (no llega a 4,5:1).
+   - Firma gótica: el arco ojival (un ventanal de catedral, como la torre de su
+     tarta gótica) en el vídeo de la portada y en la foto de contacto.
+   - Los goteos de la portada y de las opiniones son los del motor.
    ========================================================================== */
 :root {
-  --goteo: 0px; --ola: 0px;                       /* sin chorreados: aquí van festones */
-  --contorno: 2.5px solid var(--tinta);
-  --duro: 7px 7px 0 var(--acento);
-  --duro-chico: 4px 4px 0 var(--tinta);
-  --naranja: #FDA25F;
-  --plata: #C9C3CC;
-  --feston: 34px;
-  --t-l: clamp(2.3rem, 1.2rem + 4.6vw, 6rem);
+  --hilo: 1px solid color-mix(in srgb, var(--tinta) 16%, transparent);
+  --hilo-sombra: inset 0 0 0 1px color-mix(in srgb, var(--tinta) 16%, transparent);
+  --hilo-claro: inset 0 0 0 1px color-mix(in srgb, var(--sobre-oscuro) 18%, transparent);
+  /* Arcos ojivales: el alto es un 45 % (9:16) y un 48 % (4:5) del total */
+  --ojiva-alta: polygon(0.0% 45.0%, 0.3% 41.0%, 1.1% 37.0%, 2.5% 33.1%, 4.5% 29.3%, 7.0% 25.6%, 10.0% 21.9%, 13.5% 18.5%, 17.5% 15.2%, 22.0% 12.1%, 26.9% 9.2%, 32.1% 6.5%, 37.8% 4.1%, 43.7% 1.9%, 50.0% 0.0%, 56.3% 1.9%, 62.2% 4.1%, 67.9% 6.5%, 73.1% 9.2%, 78.0% 12.1%, 82.5% 15.2%, 86.5% 18.5%, 90.0% 21.9%, 93.0% 25.6%, 95.5% 29.3%, 97.5% 33.1%, 98.9% 37.0%, 99.7% 41.0%, 100.0% 45.0%, 100.0% 100.0%, 0.0% 100.0%);
+  --ojiva: polygon(0.0% 48.0%, 0.3% 43.2%, 1.2% 38.4%, 2.7% 33.7%, 4.7% 29.1%, 7.4% 24.8%, 10.5% 20.6%, 14.1% 16.8%, 18.2% 13.2%, 22.8% 10.0%, 27.7% 7.1%, 32.9% 4.7%, 38.4% 2.7%, 44.1% 1.1%, 50.0% 0.0%, 55.9% 1.1%, 61.6% 2.7%, 67.1% 4.7%, 72.3% 7.1%, 77.2% 10.0%, 81.8% 13.2%, 85.9% 16.8%, 89.5% 20.6%, 92.6% 24.8%, 95.3% 29.1%, 97.3% 33.7%, 98.8% 38.4%, 99.7% 43.2%, 100.0% 48.0%, 100.0% 100.0%, 0.0% 100.0%);
+  --t-l: clamp(2.5rem, 1.3rem + 4.4vw, 6rem);
 }
-.borde { display: none; }
-.fideos { display: none; }
-body { letter-spacing: .003em; }
+.fideos { display: none; }                       /* sin fideos ni perlas: era lo más infantil */
 .titulo { line-height: .98; }
-.titulo .t-acento { font-size: max(.46em, 1.7rem); transform: rotate(-5deg); margin-bottom: .04em; }
-.titulo em, .portada-titulo em { font-style: normal; color: var(--acento); }
-
-/* Festón: media lunas en fila, del color de la sección a la que pertenecen */
-.portada::after, .gal::before, .gal::after, .opi::before, .cierre::before {
-  content: ""; position: absolute; left: 0; right: 0; height: calc(var(--feston) / 2 + 2px); z-index: 3; pointer-events: none;
-  background: radial-gradient(circle at 50% 0, var(--c) calc(var(--feston) / 2 - 1px), transparent calc(var(--feston) / 2)) 0 0 / var(--feston) 100% repeat-x;
+/* Primera línea: gótica con peso propio (menos que la principal), pegada a la segunda */
+.titulo .t-acento {
+  font-family: var(--f-acento); font-style: normal; font-weight: 400;
+  font-size: max(.56em, 1.8rem); line-height: 1; letter-spacing: .005em;
+  transform: rotate(-5deg); transform-origin: left bottom; margin: 0 0 .06em; color: var(--acento);
 }
-.portada::after { --c: var(--portada); top: calc(100% - 1px); }
-.gal::after { --c: var(--oscuro); top: calc(100% - 1px); }
-.gal::before, .opi::before, .cierre::before { bottom: calc(100% - 1px); top: auto; transform: scaleY(-1); }
-.gal::before, .opi::before { --c: var(--oscuro); }
-.cierre::before { --c: var(--primario); }
+/* La cursiva va en Cormorant: Gloock no tiene cursiva propia */
+.titulo em, .portada-titulo em { font-style: italic; font-weight: inherit; font-size: 1em; color: var(--acento); }
+.opi-nota b, .res-precio b, .pd-num, .como-num, .nota-google b { font-variant-numeric: lining-nums; }
 
-/* Botones: píldora con contorno y sombra dura */
-.boton { --b-hover: var(--tinta); --b-hover-texto: var(--fondo); box-shadow: inset 0 0 0 2px var(--tinta), var(--duro-chico); }
-.boton:hover { transform: translate(-2px, -2px); }
-.boton:active { transform: translate(2px, 2px); box-shadow: inset 0 0 0 2px var(--tinta), 1px 1px 0 var(--tinta); }
-.boton-borde { box-shadow: inset 0 0 0 2px currentColor; }
-.boton-wa { box-shadow: inset 0 0 0 2px var(--tinta), var(--duro-chico); }
+/* Botones: rectángulos con versalitas espaciadas; al pasar, se rellenan de vino */
+.boton {
+  --b-hover: var(--tinta); --b-hover-texto: var(--fondo);
+  border-radius: 0; min-height: 3.1rem; padding: 1em 1.8em;
+  font-size: .8rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase;
+}
+.boton:active { transform: none; }
+.boton-chico { min-height: 2.6rem; padding: .8em 1.2em; font-size: .72rem; }
+.boton-borde { box-shadow: inset 0 0 0 1px currentColor; }
 
-/* Marca: el logo es apaisado (letras crema con borde rosa); el nombre queda solo para lectores de pantalla */
-.marca img { width: auto; height: 38px; }
+/* Marca: el logo es apaisado; el nombre queda solo para lectores de pantalla */
+.marca img { width: auto; height: 36px; }
 .marca .marca-texto, .portada-marca .marca-texto {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
-.cab.con-fondo .cab-in { background: color-mix(in srgb, var(--portada) 92%, transparent); box-shadow: inset 0 0 0 2px var(--tinta), var(--duro-chico); }
-.cab-nav a { color: var(--tinta); font-weight: 600; }
-.cab-nav a:hover { background: color-mix(in srgb, var(--fondo) 55%, transparent); }
-.cab .boton-chico { --b-fondo: var(--tinta); --b-texto: var(--fondo); --b-hover: var(--primario); box-shadow: none; }
-.menu-techo { background: var(--portada); }
-body.menu-abierto .cab .boton-menu { color: var(--tinta); }
-.cargador-fideos i { border-radius: 50%; width: 14px; height: 14px; }
+.cab-in, .cab.con-fondo .cab-in { border-radius: 0; }
+.cab.con-fondo .cab-in { box-shadow: 0 1px 0 color-mix(in srgb, var(--tinta) 12%, transparent); }
+.cab-nav a { border-radius: 0; font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.boton-menu { color: var(--tinta); }           /* rosa sobre naranja casi no se veía */
+.menu { background: var(--oscuro); color: var(--sobre-oscuro); }
+.menu nav a { border-bottom: 1px solid color-mix(in srgb, var(--sobre-oscuro) 16%, transparent); }
+.menu nav i { color: var(--primario); }
+.menu nav svg { color: var(--primario); }
+.menu .boton { --b-fondo: var(--primario); --b-texto: var(--sobre-primario); }
+/* Pantalla de carga: tres trazos finos en lugar de fideos */
+.cargador-fideos i { width: 28px; height: 2px; border-radius: 0; background: var(--tinta); animation-name: trazo; }
+.cargador-fideos i:nth-child(2) { background: var(--primario); }
+.cargador-fideos i:nth-child(3) { background: var(--tinta); }
+@keyframes trazo { from { transform: scaleX(.25); } to { transform: scaleX(1); } }
 
 /* ---------- 1. Portada ---------- */
-.portada { overflow: visible; }
-.portada-lugar { color: var(--tinta); }
-.portada-lugar::before { width: 12px; height: 12px; border-radius: 50%; transform: none; background: var(--acento); box-shadow: 16px 0 0 var(--tinta); margin-right: 16px; }
-.portada-titulo { color: var(--tinta); line-height: .95; }
-.portada-titulo em { color: var(--primario); text-shadow: 4px 4px 0 var(--fondo); }
-.portada-sub { color: var(--tinta); font-weight: 500; }
+.portada { overflow: visible; overflow-x: clip; }   /* el rosetón no desborda a lo ancho */
+/* Más sitio para el titular (ajustarTitular() lo encoge al ancho de su columna) */
+@media (min-width: 901px) {
+  .portada-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1rem, 2.5vw, 2.5rem); }
+  .portada-escena { margin-inline: 0 auto; width: min(100%, 560px); }
+}
+/* Columna izquierda compuesta como la de Sweets and Cakes: rótulo con trazo, titular grande,
+   subtítulo en dos frases y el botón con la nota de Google al lado */
+.portada-lugar { color: var(--tinta); font-size: .88rem; letter-spacing: .08em; }
+.portada-lugar::before { width: 26px; height: 8px; border-radius: 8px; transform: rotate(-20deg); background: var(--primario); }
+.portada-titulo { font-size: min(calc(var(--t-xl) * 1.12), 17svh); line-height: .9; color: var(--tinta); }
+/* La máscara de cada línea recortaba la cola de la cursiva («gusto»): le damos aire a la derecha */
+.portada-titulo .linea-mascara { padding-right: .14em; margin-right: -.14em; }
+@media (min-width: 901px) { .portada-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); } }
+.portada-sub { font-size: clamp(1.05rem, 1rem + .4vw, 1.3rem); line-height: 1.5; max-width: 36rem; color: var(--tinta); text-wrap: pretty; }
+.portada-acciones { flex-direction: row; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; }
+.portada-acciones .boton { text-transform: none; letter-spacing: 0; font-size: 1rem; }
+.nota-google { padding-top: 0; border-top: 0; }
 .nota-google b { color: var(--tinta); }
-.nota-google small { color: var(--tinta); opacity: .85; }
+.nota-google small { color: var(--tinta); }
 .portada .estrellas { color: var(--tinta); }
+.portada-bajar { color: var(--tinta); }
 
-.portada-tarta { inset: 0; display: grid; place-items: center; }
-.portada-tarta img, .portada-tarta .portada-video {
+/* Fondo: tracería gótica (rombos con cuadrifolios) y grano de papel, muy suaves */
+.portada::before, .portada::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.portada::before {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .04 0 0 0 0 .07 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%231C0A12' stroke-width='1'%3E%3Cpath d='M36 0L72 36L36 72L0 36Z'/%3E%3Ccircle cx='36' cy='28' r='8'/%3E%3Ccircle cx='44' cy='36' r='8'/%3E%3Ccircle cx='36' cy='44' r='8'/%3E%3Ccircle cx='28' cy='36' r='8'/%3E%3Ccircle cx='36' cy='36' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 180px, 72px; opacity: .09;
+  display: none;   /* patrón quitado a pedido (12/12/2026): fondo naranja plano */
+}
+/* Interacción: una nubecita rosa pastel, esponjosa, sigue al puntero sobre el naranja plano (app.js → luzPortada) */
+.portada::after {
+  background:
+    radial-gradient(circle 320px at var(--mx, -999px) var(--my, -999px), rgb(255 222 234 / .55), rgb(249 190 212 / .22) 45%, transparent 75%);
+  opacity: 0; transition: opacity .8s;
+}
+.portada.con-luz::after { opacity: 1; }
+
+/* Fondo naranja plano: el mismo de la portada, que empalma con el goteo */
+.portada { background: #FDA25F; }
+/* «a tu gusto» en frambuesa profunda (contraste 3,8:1 en texto grande) y subrayado con un trazo rosa */
+.portada-titulo em { color: #A3003C; }   /* frambuesa profunda: el rosa del logo no se lee sobre el naranja */
+/* Sello rosa con letras blancas */
+@media (min-width: 901px) { .portada-escena { top: calc(var(--baja) * -.35); } }
+/* Figuras con peso detrás de las imágenes: una mancha orgánica en frambuesa que cambia de forma despacio
+   (como las de Valencia Cooking o PasteArt, pero en el color oscuro de Jessicakes) y un aro fino desplazado */
+.portada-escena::before {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  left: 50%; top: 50%; width: min(100%, 62svh); aspect-ratio: .78; translate: -50% -50%;
+  background: radial-gradient(circle at 30% 25%, #C0124F, #8E0A36 70%);
+  border-radius: 58% 42% 55% 45% / 46% 58% 42% 54%;
+  box-shadow: 0 40px 80px -30px rgb(80 5 30 / .6);
+  animation: mancha 9s ease-in-out infinite alternate;
+}
+/* El aro acompaña a la mancha: casi de su tamaño, apenas corrido, y se mueve a contratiempo */
+.portada-escena::after {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  left: 50%; top: 50%; width: min(106%, 66svh); aspect-ratio: .78; translate: -47% -52%;
+  border: 2px solid var(--fondo); border-radius: 46% 54% 42% 58% / 55% 45% 55% 45%;
+  animation: aro 11s ease-in-out -3s infinite alternate;
+}
+@keyframes mancha {
+  0% { border-radius: 58% 42% 55% 45% / 46% 58% 42% 54%; rotate: -6deg; scale: 1; }
+  50% { border-radius: 45% 55% 40% 60% / 55% 42% 58% 45%; rotate: 4deg; scale: 1.04; }
+  100% { border-radius: 40% 60% 52% 48% / 60% 46% 54% 40%; rotate: 10deg; scale: .97; }
+}
+@keyframes aro {
+  0% { border-radius: 46% 54% 42% 58% / 55% 45% 55% 45%; rotate: 8deg; }
+  50% { border-radius: 56% 44% 58% 42% / 44% 58% 42% 56%; rotate: -2deg; }
+  100% { border-radius: 42% 58% 46% 54% / 58% 42% 58% 42%; rotate: -10deg; }
+}
+@media (prefers-reduced-motion: reduce) { .portada-escena::before, .portada-escena::after { animation: none; } }
+/* PRUEBA: formas ocultas para comparar. Para volver a verlas, borrar esta línea */
+.portada-escena::before, .portada-escena::after { display: none; }
+@media (max-width: 900px) {
+  .portada-escena::before { width: min(92vw, 44svh); }
+  .portada-escena::after { width: min(98vw, 48svh); translate: -46% -50%; }   /* que el aro no cruce el titular */
+}
+
+/* El vídeo de la portada dentro de un arco ojival, enmarcado: paspartú crema y un filete oscuro */
+.portada-tarta { z-index: 1; }
+/* Nube rosa pastel DENTRO de los marcos claros (paspartú del arco y margen de las fotos chicas):
+   un degradé cónico pastel que gira (--aura) con bocanadas blancas de turbulencia que derivan encima */
+@property --aura { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+:root {
+  --nube-textura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.028' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.4 -1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --nube-color: conic-gradient(from var(--aura), #F6B3CB, #FFEFF4 22%, #F9C4D7 45%, #FFF3F7 68%, #F7BBD0 85%, #F6B3CB);
+}
+@keyframes nube { to { --aura: 360deg; background-position: 260px 130px, 0 0; } }
+.portada-tarta::after { background: var(--nube-textura) 0 0 / 260px, var(--nube-color); animation: nube 12s linear infinite; }
+.pegatina { background: var(--nube-textura) 0 0 / 180px, var(--nube-color); padding: 7px; animation: flota 6s ease-in-out infinite alternate, nube 9s linear infinite; }
+.pegatina-2 { animation: flota 7s ease-in-out -2s infinite alternate-reverse, nube 11s linear infinite reverse; }
+.sello::before {
+  content: ""; position: absolute; pointer-events: none;
+  background: var(--nube-textura) 0 0 / 120px, var(--nube-color);
+  animation: nube 10s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) { .portada-tarta::after, .pegatina, .sello::before { animation: none; } }
+.portada-tarta img, .portada-tarta .portada-video, .portada-tarta::before, .portada-tarta::after {
   -webkit-mask-image: none; mask-image: none;
   grid-area: 1 / 1; height: 100%; width: auto; max-width: 100%; aspect-ratio: 9 / 16; object-fit: cover;
-  border-radius: 999px 999px 34px 34px; border: 9px solid var(--fondo);
-  box-shadow: 0 0 0 2.5px var(--tinta), 12px 12px 0 2.5px var(--acento);
-  background: var(--tono);
+  clip-path: var(--ojiva-alta);
 }
-.portada-tarta .portada-video { position: relative; z-index: 1; }
-.pegatina { padding: 6px 6px 20px; border: var(--contorno); box-shadow: var(--duro-chico); border-radius: 12px; }
-.pegatina img { aspect-ratio: 3 / 4; border-radius: 6px; }
-.pegatina-1 { top: 9%; right: 2%; --r: 7deg; }
-.pegatina-2 { bottom: 16%; left: 3%; --r: -8deg; }
+.portada-tarta img { position: relative; z-index: 3; background: var(--tono); }
+.portada-tarta .portada-video { position: relative; z-index: 4; }
+.portada-tarta::before, .portada-tarta::after { content: ""; pointer-events: none; }
+.portada-tarta::before { z-index: 1; background: #8E0A36;   /* filete frambuesa en vez de negro */ scale: 1.085 1.05; }
+.portada-tarta::after { z-index: 2; background: var(--fondo); scale: 1.075 1.044; }
+/* Pegatinas: fotos rectas con un marco fino, como dos estampas */
+/* Las tres imágenes juegan juntas: las pegatinas se apoyan sobre los bordes del arco, inclinadas, y flotan despacio.
+   --mitad = medio ancho del vídeo (alto de la escena × 9/16 ÷ 2), para colocarlas pegadas a él */
+.portada-escena { --mitad: calc(min(74svh, 820px) * 9 / 32); }
+.pegatina { transform: none; padding: 5px; border-radius: 0; box-shadow: 0 0 0 1.5px #8E0A36, 0 18px 34px -16px rgb(28 10 18 / .5); transition: scale .5s var(--ease), rotate .5s var(--ease); }
+.pegatina img { aspect-ratio: 4 / 5; border-radius: 0; }
+.pegatina-1 { top: 10%; right: auto; left: calc(50% + var(--mitad) - 3.2rem); rotate: 7deg; animation: flota 6s ease-in-out infinite alternate, nube 9s linear infinite; }
+.pegatina-2 { bottom: 24%; left: auto; right: calc(50% + var(--mitad) - 3rem); rotate: -8deg; animation: flota 7s ease-in-out -2s infinite alternate-reverse, nube 11s linear infinite reverse; }
+.pegatina:hover { rotate: 0deg; scale: 1.06; }
+@keyframes flota { from { translate: 0 -6px; } to { translate: 0 8px; } }
+@media (prefers-reduced-motion: reduce) { .pegatina { animation: none; } }
 .portada-marca { bottom: calc(-2% + var(--baja)); }
 .portada-marca::before { display: none; }
-.portada-marca img { width: clamp(170px, 19vw, 290px); height: auto; margin: 0; filter: drop-shadow(3px 4px 0 var(--tinta)); }
-.sello { left: 6%; top: 1%; color: var(--fondo); width: clamp(110px, 10.5vw, 150px); }
-.sello::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--acento); border: var(--contorno); box-shadow: var(--duro-chico); }
-.sello text { font-size: 11px; letter-spacing: 2.2px; }
-.sello-centro { background: var(--fondo); color: #2F7A3A; position: relative; }
-.portada-bajar { color: var(--tinta); }
+.portada-marca img { width: clamp(170px, 17vw, 270px); height: auto; margin: 0; filter: drop-shadow(0 6px 14px rgb(28 10 18 / .35)); }
+/* Sello quieto: disco crema con una línea fina y la hoja vegana en rosa */
+/* Sello abajo a la derecha del vídeo, montado sobre su borde */
+/* Sello como en Sweets and Cakes: las palabras giran alrededor y en el centro, la hoja vegana sobre un disco rosa.
+   Abajo a la derecha, apenas rozando el borde del arco */
+.sello { left: auto; top: auto; right: calc(50% - var(--mitad) - 6.2rem); bottom: 3%; z-index: 6; color: var(--tinta); width: clamp(110px, 10vw, 150px); }
+.sello-centro { position: relative; background: var(--primario); color: #fff; }
+/* Aureola rosa bajo las letras que giran: el degradé cónico (arriba) recortado en un anillo difuso */
+.sello::before {
+  inset: -6%; border-radius: 50%;
+  -webkit-mask: radial-gradient(circle closest-side, transparent 50%, #000 60%, #000 76%, transparent 86%);
+  mask: radial-gradient(circle closest-side, transparent 50%, #000 60%, #000 76%, transparent 86%);
+  filter: blur(5px); opacity: .6;   /* aureola del sello más suave */
+}
 @media (max-width: 900px) {
-  .portada-escena { height: min(46svh, 500px); }
-  .portada-tarta img, .portada-tarta .portada-video { border-width: 6px; box-shadow: 0 0 0 2px var(--tinta), 7px 7px 0 2px var(--acento); }
-  .pegatina-1 { top: 8%; right: 2%; }
-  .pegatina-2 { top: auto; bottom: 14%; left: 2%; }
+  .portada-escena { height: min(46svh, 500px); --mitad: calc(min(46svh, 500px) * 9 / 32); }
+  .portada-titulo { font-size: min(clamp(3.3rem, 15.5vw, 6.6rem), 10.5svh); }
+  .portada-acciones { flex-direction: column; align-items: center; gap: 1rem; }
+  .pegatina-1 { top: 8%; right: auto; left: calc(50% + var(--mitad) - 2.2rem); }
+  .pegatina-2 { top: auto; bottom: 16%; left: auto; right: calc(50% + var(--mitad) - 2rem); }
   .portada-marca img { width: clamp(140px, 42vw, 210px); }
-  .portada-titulo em { text-shadow: 3px 3px 0 var(--fondo); }
 }
 
 /* ---------- 2. Especialidades ---------- */
 .portada + .esp { padding-top: clamp(4rem, 8vw, 6rem); }
-html.anim .portada + .esp { padding-block: calc(var(--cab) + 1rem) 1rem; }
-html.anim .esp { --esp-alto: clamp(190px, calc(100svh - 330px), 520px); }
-.esp-card { border: var(--contorno); box-shadow: var(--duro); border-radius: calc(var(--radio) + 4px); padding: 10px 10px 1.2rem; }
-.esp-card:nth-child(even) { box-shadow: 7px 7px 0 var(--naranja); }
-.esp-foto { border-radius: var(--radio); border: 2px solid var(--tinta); }
-.esp-encargar { background: var(--acento); color: #fff; border: 2px solid var(--tinta); }
-.esp-encargar:hover { background: var(--tinta); }
-html.anim .esp-progreso i { background: var(--acento); }
+html.anim .portada + .esp { padding-block: calc(var(--goteo) * .7) calc(var(--goteo) * .5); }
+/* Tarjetas grandes y todas de la misma altura; la foto con el arco ojival de la casa */
+html.anim .esp { --esp-alto: clamp(160px, calc(100svh - 560px), 330px); }
+html.anim .esp-pista { align-items: stretch; }
+html.anim .esp-progreso { display: none; }
+.esp-card {
+  --giro: 0deg; display: flex; flex-direction: column; gap: .7rem;
+  width: calc(var(--esp-alto) * 1.15 + 32px); padding: 16px 16px 1.3rem;
+  background: var(--superficie); box-shadow: var(--hilo-sombra), 0 24px 50px -30px rgb(28 10 18 / .35);
+}
+.esp-card:nth-child(n) { --giro: 0deg; }
+.esp-foto { flex: none; border-radius: 0; clip-path: var(--ojiva); }
+.esp-card h3 { font-size: clamp(1.3rem, 1.1rem + .6vw, 1.7rem); line-height: 1.05; margin-top: .2rem; }
+.esp-card p { font-size: .95rem; line-height: 1.4; }
+.esp-pie { margin-top: auto; padding-top: .2rem; }
+.esp-encargar { width: 2.6rem; height: 2.6rem; background: var(--primario); color: var(--sobre-primario); }
+.esp-encargar:hover { background: var(--tinta); color: var(--fondo); }
+.precio-desde { color: var(--tinta); }
 @media (max-width: 760px) {
-  html.anim .esp { --esp-alto: clamp(200px, min(calc(100svh - 440px), calc((80vw - 24px) / .78)), 420px); }
+  html.anim .esp { --esp-alto: clamp(200px, min(calc(100svh - 470px), calc((78vw - 32px) / .8)), 400px); }
+  .esp-card { width: calc(var(--esp-alto) * .8 + 32px); }
 }
 
 /* ---------- 3. Por dentro ---------- */
-.pd-ficha { background: var(--superficie); border: var(--contorno); box-shadow: var(--duro-chico); }
-.pd-ficha .pd-num { box-shadow: 0 0 0 2px var(--tinta); }
+/* La línea caligráfica y la principal arrancan en el mismo borde */
+.pd .titulo .t-acento { margin-left: 0; }
+.pd-ficha { border-radius: 0; background: var(--superficie); box-shadow: var(--hilo-sombra); }
+.pd-ficha .pd-num { border-radius: 0; box-shadow: none; font-family: var(--f-titulos); font-weight: 400; }
+@media (max-width: 760px) {
+  html.anim .pd .seccion-cab { justify-self: start; text-align: left; }
+  html.anim .pd .t-acento { margin-inline: 0; }
+  html.anim .pd-cta { justify-self: start; }
+}
 
 /* ---------- 4. Armador ---------- */
-.arm-chip { background: var(--superficie); box-shadow: inset 0 0 0 2px var(--linea); color: var(--tinta); }
+.arm-chip { border-radius: 0; background: transparent; box-shadow: var(--hilo-sombra); color: var(--tinta); }
+.arm-chip i { border-radius: 0; color: var(--tinta); }
+/* Una sola fila que se desliza sola hasta el paso actual: el ol es la referencia de offsetLeft (app.js lo centra) y sin snap, que lo devolvía al principio */
+.arm-pasos ol { position: relative; scroll-snap-type: none; padding-inline: .2rem 1rem; }
+@media (min-width: 761px) {
+  .arm-pasos ol { gap: .3rem; }
+  .arm-chip { font-size: .8rem; padding: .35rem .7rem .35rem .35rem; gap: .35rem; }
+  .arm-chip i { width: 1.45rem; height: 1.45rem; font-size: .72rem; }
+}
+.op-marca, .op input[type="checkbox"] ~ .op-cara .op-marca { border-radius: 0; }
+.op input:checked + .op-cara .op-marca { transform: none; }
+.op-precio { color: var(--tinta); }
 .arm-chip[aria-current="step"] { background: var(--tinta); color: var(--fondo); }
-.arm-chip[aria-current="step"] i { background: var(--naranja); color: var(--tinta); }
-.arm-progreso { height: 8px; box-shadow: inset 0 0 0 1.5px var(--tinta); background: var(--superficie); }
-.arm-progreso i { background: repeating-linear-gradient(-45deg, var(--acento) 0 10px, var(--naranja) 10px 20px); }
-.op-cara { box-shadow: inset 0 0 0 2px var(--linea); }
-.op:hover .op-cara { box-shadow: inset 0 0 0 2px var(--tinta), var(--duro-chico); }
-.op input:checked + .op-cara { background: var(--superficie); box-shadow: inset 0 0 0 2.5px var(--tinta), 6px 6px 0 var(--acento); transform: translate(-2px, -2px); }
-.op input:checked + .op-cara .op-marca { background: var(--acento); }
-.op-foto { border-radius: calc(var(--radio) * .6); aspect-ratio: 3 / 3.2; }
-.op-muestra { box-shadow: 0 0 0 2px var(--tinta), inset 0 -8px 16px rgb(0 0 0 / .14); }
-.campo input, .campo textarea { box-shadow: inset 0 0 0 2px var(--linea); }
-.campo input:focus, .campo textarea:focus { box-shadow: inset 0 0 0 2.5px var(--acento); }
-.cal { box-shadow: inset 0 0 0 2px var(--tinta), var(--duro-chico); }
-.cal-dia[aria-pressed="true"], .cal-dia[aria-pressed="true"]:hover { background: var(--acento); color: #fff; }
-.arm-resumen { border: var(--contorno); box-shadow: 9px 9px 0 var(--naranja); }
-.res-precio.a-confirmar { background: var(--tono); color: var(--tinta); }
-.res-barra { box-shadow: inset 0 0 0 2px var(--tinta), 0 18px 40px -16px rgb(0 0 0 / .5); }
+.arm-chip[aria-current="step"] i { background: var(--primario); color: var(--sobre-primario); }
+.arm-num { color: var(--suave); }
+.arm-progreso, .arm-progreso i { height: 3px; border-radius: 0; }
+.arm-progreso { background: color-mix(in srgb, var(--tinta) 12%, transparent); }
+.arm-progreso i { background: var(--primario); }
+.op-cara, .op-foto, .op-muestra { border-radius: 0; }
+.op-cara { box-shadow: var(--hilo-sombra); }
+.op:hover .op-cara { box-shadow: inset 0 0 0 1px var(--tinta); }
+.op input:checked + .op-cara { background: var(--superficie); box-shadow: inset 0 0 0 2px var(--tinta); transform: none; }
+.op input:checked + .op-cara .op-marca { background: var(--primario); color: var(--sobre-primario); }
+.op-foto { aspect-ratio: 3 / 3.2; }
+.op-muestra { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tinta) 25%, transparent); }
+.campo input, .campo textarea { border-radius: 0; box-shadow: var(--hilo-sombra); }
+.campo input:focus, .campo textarea:focus { box-shadow: inset 0 0 0 2px var(--tinta); }
+.cal, .cal-dia { border-radius: 0; }
+.cal { box-shadow: var(--hilo-sombra); }
+.cal-dia[aria-pressed="true"], .cal-dia[aria-pressed="true"]:hover { background: var(--tinta); color: var(--fondo); }
+.arm-resumen { border-radius: 0; box-shadow: var(--hilo-sombra); }
+.res-precio, .res-barra { border-radius: 0; }
+.res-precio.a-confirmar { border-radius: 0; background: var(--tono); color: var(--tinta); }
+.res-barra { box-shadow: 0 18px 40px -16px rgb(0 0 0 / .45); }
 
-/* ---------- 5. Galería: la vitrina gótica ---------- */
+/* ---------- 5. Galería: la vitrina de noche ---------- */
 .seccion.gal[data-tono], html.anim .seccion.gal[data-tono] { background: var(--oscuro); color: var(--sobre-oscuro); }
 .gal { overflow: visible; overflow-x: clip; z-index: 2; padding-block: clamp(4.5rem, 8vw, 7rem); }
 .gal .titulo { color: var(--sobre-oscuro); }
-.gal .titulo .t-acento { color: var(--naranja); }
-.gal .titulo em { color: #FF5C93; }
-.gal .intro { color: color-mix(in srgb, var(--sobre-oscuro) 78%, transparent); }
-.gal-pieza { border-radius: 999px 999px var(--radio) var(--radio); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--plata) 55%, transparent); }
-.gal-pieza .foto, .gal-pieza:nth-child(3n + 2) .foto, .gal-col:nth-child(even) .gal-pieza:nth-child(3n + 1) .foto { --ar: 9 / 16; background: #2c1220; }
-.gal-pieza:nth-child(odd) { border-radius: var(--radio); }
-.gal-col:nth-child(even) .gal-pieza:nth-child(odd) { border-radius: 999px 999px var(--radio) var(--radio); }
-.gal-col:nth-child(even) .gal-pieza:nth-child(even) { border-radius: var(--radio); }
-.gal-pieza .es-video { background: var(--acento); }
+.gal .titulo .t-acento, .gal .titulo em { color: var(--primario); }
+.gal .intro { color: color-mix(in srgb, var(--sobre-oscuro) 80%, transparent); }
+.gal-pieza { border-radius: 0; box-shadow: var(--hilo-claro); }
+.gal-pieza .foto, .gal-pieza:nth-child(3n + 2) .foto, .gal-col:nth-child(even) .gal-pieza:nth-child(3n + 1) .foto { --ar: 9 / 16; background-color: #24101a; }
+.gal-pieza .es-video { border-radius: 0; background: var(--primario); color: var(--sobre-primario); }
 /* Las tres últimas tienen a Jessica en pantalla y subtítulos arriba: encuadre más bajo, centrado en la tarta */
 .gal-pieza:has(video[src$="v-rosa.mp4"]) .foto,
 .gal-pieza:has(video[src$="v-flores.mp4"]) .foto,
@@ -1212,56 +1358,100 @@ html.anim .esp-progreso i { background: var(--acento); }
 .gal-pieza:has(video[src$="v-rosa.mp4"]) video, .gal-pieza:has(video[src$="v-rosa.mp4"]) .foto { object-position: 50% 88%; background-position: 50% 88%; }
 .gal-pieza:has(video[src$="v-flores.mp4"]) video { object-position: 50% 92%; }
 .gal-pieza:has(video[src$="v-oscura.mp4"]) video { object-position: 50% 90%; }
-.gal-mas .boton { --b-fondo: var(--naranja); --b-texto: var(--tinta); --b-hover: var(--sobre-oscuro); --b-hover-texto: var(--tinta); box-shadow: 5px 5px 0 var(--acento); }
+.gal-mas .boton { --b-fondo: var(--primario); --b-texto: var(--sobre-primario); --b-hover: var(--sobre-oscuro); --b-hover-texto: var(--tinta); }
 .gal-mas { margin-top: clamp(4rem, 7vw, 6rem); }
 
-.visor { background: color-mix(in srgb, var(--oscuro) 92%, transparent); color: var(--sobre-oscuro); }
-.visor-polaroid { border: var(--contorno); box-shadow: 10px 10px 0 var(--acento); }
-.visor-boton { border: 2px solid var(--tinta) !important; }
-.visor-tira button[aria-current] { box-shadow: 0 0 0 2.5px var(--naranja); }
+.visor { background: color-mix(in srgb, var(--oscuro) 94%, transparent); color: var(--sobre-oscuro); }
+.visor-polaroid { border-radius: 0; box-shadow: 0 30px 70px -30px rgb(0 0 0 / .7); }
+.visor-medio { border-radius: 0; }
+.visor-polaroid figcaption span { color: var(--tinta); }
+.visor-boton { border-radius: 0; background: transparent; color: var(--sobre-oscuro); box-shadow: var(--hilo-claro); }
+@media (hover: hover) { .visor-boton:hover { scale: 1; } }
+.visor-play svg { border-radius: 0; color: var(--sobre-primario); }
+.visor-tira button, .visor-tira img, .visor-tira i { border-radius: 0; }
+.visor-tira button[aria-current] { box-shadow: 0 0 0 2px var(--primario); }
 
 /* ---------- 6. Cómo encargar ---------- */
-.como-paso { border: var(--contorno); box-shadow: var(--duro); }
-.como-paso:nth-child(2) { background: var(--naranja); box-shadow: var(--duro); }
-.como-paso:nth-child(2) p { color: var(--tinta); }
-.como-paso:nth-child(2) .como-num { color: var(--tinta); }
-.como-paso:nth-child(3) { box-shadow: 7px 7px 0 var(--tinta); }
-.como-paso:nth-child(3) .como-num { color: var(--naranja); }
-.como-foto { border-radius: var(--radio); border: var(--contorno); rotate: 4deg; }
+.antelacion, .antelacion b { border-radius: 0; }
+.antelacion { box-shadow: var(--hilo-sombra); }
+.como-paso { border-radius: 0; box-shadow: var(--hilo-sombra); min-height: 0; padding-block: clamp(1.2rem, 2.2vw, 1.8rem); }
+.como-paso h3 { font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.6rem); margin-bottom: .4rem; }
+.como-num { font-size: clamp(1.8rem, 1.5rem + 1vw, 2.4rem); }
+.como-foto { width: clamp(90px, 11vw, 130px); }
+.como-num { color: var(--tinta); }
+.como-paso:nth-child(3) .como-num { color: var(--sobre-primario); }
+.como-foto { border-radius: 0; rotate: 0deg; clip-path: var(--ojiva); }
 
-/* ---------- 7. Opiniones (gótico) ---------- */
+/* ---------- 7. Opiniones: tarjetas transparentes sobre la noche ---------- */
 .opi { padding-top: clamp(4rem, 7vw, 6rem); }
-.seccion:has(+ .opi) { padding-bottom: clamp(4rem, 7vw, 6rem); }
-.opi + .seccion { padding-top: clamp(4.5rem, 8vw, 7rem); }
-.opi .titulo .t-acento { color: var(--naranja); }
-.opi-item { background: var(--fondo); color: var(--tinta); box-shadow: 7px 7px 0 var(--acento); border: var(--contorno); }
-.opi-item:nth-child(even) { box-shadow: 7px 7px 0 var(--naranja); }
-.opi-item blockquote::before { color: var(--acento); }
-.opi-autor small { opacity: .8; }
-.opi .estrellas { color: var(--naranja); }
-.opi::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: calc(var(--feston) / 2 + 2px); z-index: 3; pointer-events: none;
-  background: radial-gradient(circle at 50% 0, var(--oscuro) calc(var(--feston) / 2 - 1px), transparent calc(var(--feston) / 2)) 0 0 / var(--feston) 100% repeat-x; }
+.seccion:has(+ .opi) { padding-bottom: calc(var(--ola) + clamp(5rem, 9vw, 8rem)); }   /* aire tras las tarjetas fijadas de «Cómo encargar» */
+.opi .titulo .t-acento, .opi .titulo em { color: var(--primario); }
+/* Luces de vitral en el fondo (lejos de los bordes, para que la ola y el goteo empalmen con el color liso) */
+.opi, html.anim .opi {
+  background:
+    radial-gradient(ellipse 42% 32% at 12% 38%, rgb(247 31 107 / .2), transparent 70%),
+    radial-gradient(ellipse 38% 30% at 88% 66%, rgb(201 163 90 / .13), transparent 70%),
+    var(--oscuro);
+}
+/* Tarjetas en vino, con borde de luz; al pasar, se elevan y las cruza un destello */
+.opi-item, .opi-item:nth-child(n) {
+  position: relative; overflow: hidden; isolation: isolate;
+  rotate: 0deg; translate: none; color: var(--sobre-oscuro);
+  background: linear-gradient(155deg, #3A1828, #24101B 70%);
+  box-shadow: inset 0 0 0 1px rgb(242 230 234 / .14), 0 24px 50px -30px rgb(0 0 0 / .8);
+  transition: translate .5s var(--ease), box-shadow .5s;   /* translate y no transform: GSAP usa transform al entrar */
+}
+.opi-item::after {
+  content: ""; position: absolute; inset: -40% auto -40% -60%; width: 45%; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgb(255 225 236 / .16), transparent);
+  transform: skewX(-18deg) translateX(0); transition: transform .9s var(--ease);
+}
+@media (hover: hover) {
+  .opi-item:nth-child(n):hover {
+    translate: 0 -6px;
+    box-shadow: inset 0 0 0 1px rgb(247 31 107 / .65), 0 0 0 1px rgb(247 31 107 / .25), 0 30px 70px -28px rgb(247 31 107 / .55);
+  }
+  .opi-item:hover::after { transform: skewX(-18deg) translateX(420%); }
+}
+.opi-item blockquote::before { color: var(--primario); }
+.opi-ini { border-radius: 0; font-family: var(--f-titulos); font-weight: 400; }
+.opi-autor cite { font-style: normal; font-weight: 600; }
+.opi .estrellas { color: var(--dorado); }
+/* Nota más discreta y tarjetas que miden lo que mide su texto */
+.opi-nota b { font-size: clamp(2rem, 1.6rem + 1vw, 2.8rem); line-height: 1; letter-spacing: 0; }
+.opi-nota .estrellas svg { width: 17px; height: 17px; }
+.opi-nota small { font-size: .85rem; }
+.opi-lista { align-items: start; }
+.opi-item { align-content: start; gap: .9rem; padding: clamp(1.1rem, 2vw, 1.5rem); }
+.opi-item blockquote { font-size: clamp(.95rem, .9rem + .2vw, 1.06rem); line-height: 1.55; }
+.opi-item blockquote::before { font-size: 3.4rem; height: 1.5rem; }
+.opi-autor cite { font-size: 1.2rem; }
 
 /* ---------- 8. Preguntas ---------- */
-.preg summary i { border: 2px solid var(--tinta); box-shadow: none; }
-.preg[open] summary i { background: var(--acento); }
+.preg summary i { border-radius: 0; box-shadow: var(--hilo-sombra); }
+.preg[open] summary i { background: var(--primario); color: var(--sobre-primario); }
 
 /* ---------- 9. Contacto ---------- */
-.con-mapa { border: var(--contorno); box-shadow: var(--duro); }
-.con-foto { border: var(--contorno); box-shadow: var(--duro-chico); }
-.horario div.hoy { box-shadow: inset 0 0 0 2px var(--tinta); }
+.con-mapa { border-radius: 0; box-shadow: var(--hilo-sombra); }
+.con-foto { padding: 0; background: transparent; box-shadow: none; rotate: 0deg; border-radius: 0; }
+.con-foto .foto { border-radius: 0; clip-path: var(--ojiva); }
+.horario div { border-radius: 0; }
+.horario div.hoy { box-shadow: var(--hilo-sombra); }
 
 /* ---------- 10. Cierre y pie ---------- */
 .seccion:has(+ .cierre) { padding-bottom: clamp(4rem, 7vw, 6rem); }
 .cierre { padding-top: clamp(4.5rem, 8vw, 7.5rem); }
-.cierre .boton { --b-fondo: var(--naranja); --b-texto: var(--tinta); --b-hover: var(--fondo); --b-hover-texto: var(--tinta); }
-.cierre .boton-borde { --b-fondo: transparent; --b-texto: var(--sobre-primario); box-shadow: inset 0 0 0 2px currentColor; }
-.cinta { background: var(--naranja); color: var(--tinta); border-block: var(--contorno); }
-.cinta-grupo i { width: 12px; height: 12px; border-radius: 50%; background: var(--acento); rotate: 0deg; opacity: 1; }
-.pie h3 { color: var(--naranja); }
-.pie-marca { color: var(--naranja); }
+.cierre-texto { color: var(--sobre-primario); }
+.cierre .boton { --b-fondo: var(--tinta); --b-texto: var(--fondo); --b-hover: var(--fondo); --b-hover-texto: var(--tinta); }
+.cierre .boton-borde { --b-fondo: transparent; --b-texto: var(--sobre-primario); box-shadow: inset 0 0 0 1px currentColor; }
+.cinta { display: none; }   /* sin la cinta de palabras sobre el pie (pedido del usuario) */
+.cinta-grupo span { font-family: var(--f-acento); font-weight: 600; }
+.cinta-grupo i { width: 7px; height: 7px; border-radius: 0; rotate: 45deg; background: var(--primario); opacity: 1; }
+.pie h3 { font-family: var(--f-acento); font-weight: 600; color: var(--primario); }
+.pie-marca { color: var(--primario); }
+.subir, .subir:focus-visible { border-radius: 0; }
 @media (max-width: 760px) {
-  .cierre .boton:not(.boton-borde) { --b-fondo: var(--naranja); --b-texto: var(--tinta); }
+  .cierre .boton:not(.boton-borde) { --b-fondo: var(--tinta); --b-texto: var(--fondo); }
 }
 
 /* Vídeos con tramo: invisibles (se ve el póster, la tarta) hasta que llegan al segundo «desde» */
@@ -1269,3 +1459,26 @@ html.anim .esp-progreso i { background: var(--acento); }
 .gal-pieza video[data-desde], .portada-video { opacity: 0; transition: opacity .5s; }
 .gal-pieza video.en-tramo, .portada-video.en-tramo { opacity: 1; }
 .opi { overflow-x: clip; }
+
+/* Esquinas: redondeadas y suaves (los ángulos rectos se sentían duros). Va al final para ganar a lo anterior */
+:root { --r-card: 22px; --r-media: 16px; --r-chico: 12px; }
+.boton, .cab-nav a, .arm-chip, .precio-desde, .esp-encargar, .antelacion, .arm-progreso, .arm-progreso i,
+html.anim .esp-progreso, html.anim .esp-progreso i, .visor-boton { border-radius: 999px; }
+.antelacion b, .arm-chip i, .opi-ini, .op-marca, .op input[type="checkbox"] ~ .op-cara .op-marca, .preg summary i,
+.gal-pieza .es-video, .visor-play svg, .pd-ficha .pd-num, .cal-dia { border-radius: 50%; }
+.cal-dia { border-radius: 12px; }
+.cargador-fideos i { border-radius: 2px; }
+.cab-in, .cab.con-fondo .cab-in { border-radius: 18px; }
+.esp-card, .pd-ficha, .arm-resumen, .cal, .como-paso, .gal-pieza, .opi-item, .opi-item:nth-child(n), .con-mapa, .visor-polaroid { border-radius: var(--r-card); }
+.op-cara { border-radius: var(--r-media); }
+.pegatina { border-radius: var(--r-chico); }
+.esp-foto, .op-foto, .op-muestra, .pegatina img, .visor-medio, .visor-tira button, .visor-tira img { border-radius: var(--r-media); }
+.op-muestra { border-radius: 50%; }
+.campo input, .campo textarea, .res-precio, .res-precio.a-confirmar, .res-barra, .horario div, .subir, .subir:focus-visible, .visor-tira i { border-radius: var(--r-chico); }
+.visor-tira i { border-radius: 50%; }
+.como-foto, .con-foto .foto { border-radius: 0; }
+
+/* Pantalla de carga con su logo */
+.cargador-logo { width: min(340px, 70vw); height: auto; animation: cargador-respira 1.8s ease-in-out infinite alternate; }
+@keyframes cargador-respira { from { transform: scale(.97); } to { transform: scale(1.03); } }
+@media (prefers-reduced-motion: reduce) { .cargador-logo { animation: none; } }

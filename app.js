@@ -1041,8 +1041,8 @@
       b.setAttribute('aria-current', 'true');
       tira.scrollTo({ left: b.offsetLeft - (tira.clientWidth - b.offsetWidth) / 2, behavior: sentido && !reducir ? 'smooth' : 'auto' });
     });
-    const giro = [-1.6, 1.2, -.7, 1.8][visorI % 4];
-    if (animar) gsap.fromTo(carta, { x: sentido * 90, y: sentido ? 0 : 50, rotate: giro + (sentido || .6) * 7, opacity: 0, scale: .94 }, { x: 0, y: 0, rotate: giro, opacity: 1, scale: 1, duration: .75, ease: 'expo.out', overwrite: true });
+    const giro = 0;   // JESSICAKES: el visor entra recto, sin girar
+    if (animar) gsap.fromTo(carta, { x: sentido * 60, y: sentido ? 0 : 30, opacity: 0 }, { x: 0, y: 0, rotate: giro, opacity: 1, duration: .75, ease: 'expo.out', overwrite: true });
     else carta.style.transform = `rotate(${giro}deg)`;
   }
 
@@ -1649,10 +1649,11 @@
     const tl = gsap.timeline({ defaults: { ease: 'expo.out', duration: 1.4 } });
     const lineas = $$('.portada-titulo .linea');
     const letras = haySplit ? lineas.flatMap(l => partir(l, 'chars')?.chars || []) : lineas;
-    tl.from(letras, { yPercent: 115, rotate: haySplit ? 8 : 3, stagger: haySplit ? .022 : .1, duration: 1.3 }, 0)
-      .from('.portada-tarta', { scale: .82, yPercent: 10, autoAlpha: 0, duration: 1.6 }, .15)
-      .from('.pegatina', { scale: 0, rotate: -40, stagger: .12, ease: 'back.out(1.8)', duration: 1 }, .55)
-      .from('.sello', { scale: 0, rotate: -160, ease: 'back.out(1.6)', duration: 1.2 }, .7)
+    // JESSICAKES: entradas sobrias, sin giros ni rebotes
+    tl.from(letras, { yPercent: 115, stagger: haySplit ? .018 : .1, duration: 1.3 }, 0)
+      .from('.portada-tarta', { yPercent: 6, autoAlpha: 0, duration: 1.6 }, .15)
+      .from('.pegatina', { y: 24, autoAlpha: 0, stagger: .12, duration: 1.2 }, .55)
+      .from('.sello', { autoAlpha: 0, duration: 1.2 }, .7)
       .from('.portada-marca', { y: 34, autoAlpha: 0, duration: 1.2 }, .75)
       .from('.portada-lugar, .portada-sub, .portada-acciones, .portada-bajar', { y: 26, autoAlpha: 0, stagger: .08, duration: 1 }, .45)
       .from('.portada .fideos > *', { scale: 0, autoAlpha: 0, stagger: { each: .03, from: 'random' }, ease: 'back.out(3)', duration: .8 }, .5);
@@ -1675,13 +1676,13 @@
     gsap.timeline({ scrollTrigger: { trigger: '.portada', start: 'top top', end: 'bottom top', scrub: true } })
       .to('.portada-tarta', { yPercent: -3, scale: 1.03, ease: 'none' }, 0)
       .to('.portada-titulo', { yPercent: -7, ease: 'none' }, 0)
-      .to('.pegatina-1', { yPercent: -28, rotate: 9, ease: 'none' }, 0)
-      .to('.pegatina-2', { yPercent: -15, rotate: -8, ease: 'none' }, 0)
+      .to('.pegatina-1', { yPercent: -28, ease: 'none' }, 0)
+      .to('.pegatina-2', { yPercent: -15, ease: 'none' }, 0)
       .to('.sello', { yPercent: -20, ease: 'none' }, 0)
       .to('.portada .fideos', { yPercent: -9, ease: 'none' }, 0);
     // Fideos que siguen al ratón
     if (puntero) {
-      const capas = $$('.portada .fideo, .portada .perla, .pegatina');
+      const capas = $$('.portada .fideo, .portada .perla');   // JESSICAKES: las fotos ya no siguen al ratón
       const movs = capas.map(el => ({ x: gsap.quickTo(el, 'x', { duration: 1.2, ease: 'power3' }), y: gsap.quickTo(el, 'y', { duration: 1.2, ease: 'power3' }), p: Number(el.dataset.prof || 1) }));
       $('.portada').addEventListener('pointermove', e => {
         const dx = e.clientX / innerWidth - .5, dy = e.clientY / innerHeight - .5;
@@ -1695,7 +1696,7 @@
       const ac = $('.t-acento', t);
       const sp = partir(grande, 'lines');
       const tl = gsap.timeline({ scrollTrigger: { trigger: t, start: 'top 85%', once: true } });
-      if (ac) tl.from(ac, { autoAlpha: 0, y: 20, rotate: -14, duration: 1, ease: 'back.out(2)' }, 0);
+      if (ac) tl.from(ac, { autoAlpha: 0, y: 16, duration: 1.1, ease: 'expo.out' }, 0);
       tl.from(sp ? sp.lines : grande, { yPercent: 110, duration: 1.2, stagger: .1, ease: 'expo.out' }, .08);
     });
     // Apariciones sueltas
@@ -1718,6 +1719,7 @@
     opinionesScroll();
     cierreScroll();
     botonesMagneticos();
+    luzPortada();
 
     $$('img').forEach(i => { if (!i.complete) i.addEventListener('load', refrescar, { once: true }); });
     addEventListener('load', refrescar);
@@ -1821,7 +1823,7 @@
       if (!sig) return;
       gsap.to(p, { scale: .93, '--velo': .1, ease: 'none', scrollTrigger: { trigger: sig, start: 'top 85%', end: 'top 30%', scrub: true } });
     });
-    pasos.forEach(p => gsap.from($('.como-num', p), { scale: 0, rotate: -30, duration: 1, ease: 'back.out(2.2)', scrollTrigger: { trigger: p, start: 'top 80%', once: true } }));
+    pasos.forEach(p => gsap.from($('.como-num', p), { autoAlpha: 0, y: 14, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: p, start: 'top 80%', once: true } }));
   }
 
   // 7 · Opiniones
@@ -1833,9 +1835,9 @@
         const o = { v: 0 };
         gsap.to(o, { v: fin, duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: n, start: 'top 85%', once: true }, onUpdate: () => { n.textContent = nota(Math.round(o.v * 10) / 10); } });
       }
-      gsap.from('.opi-nota .estrellas svg', { scale: 0, rotate: -90, stagger: .08, duration: .7, ease: 'back.out(3)', scrollTrigger: { trigger: n, start: 'top 85%', once: true } });
+      gsap.from('.opi-nota .estrellas svg', { autoAlpha: 0, stagger: .08, duration: .7, scrollTrigger: { trigger: n, start: 'top 85%', once: true } });
     }
-    $$('.opi-item').forEach((it, i) => gsap.from(it, { y: 90, rotate: i % 2 ? 7 : -7, autoAlpha: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: it, start: 'top 92%', once: true } }));
+    $$('.opi-item').forEach(it => gsap.from(it, { y: 50, autoAlpha: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: it, start: 'top 92%', once: true } }));
   }
 
   // 10 · Cierre y pie
@@ -1843,7 +1845,7 @@
     const t = $('.cierre-titulo');
     if (t && haySplit) {
       const sp = partir(t, 'chars,lines');
-      gsap.from(sp.chars, { yPercent: 120, rotate: 10, stagger: .02, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: t, start: 'top 85%', once: true } });
+      gsap.from(sp.chars, { yPercent: 120, stagger: .02, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: t, start: 'top 85%', once: true } });
     }
     gsap.from('.cierre .fideos > *', { y: -260, autoAlpha: 0, rotate: '+=180', stagger: { each: .03, from: 'random' }, duration: 1.4, ease: 'bounce.out', scrollTrigger: { trigger: '.cierre', start: 'top 70%', once: true } });
     gsap.from('.pie-marca span', { yPercent: 100, autoAlpha: 0, stagger: .035, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.pie-marca', start: 'top 95%', once: true } });
@@ -1853,9 +1855,22 @@
   function botonesMagneticos() {
     if (!puntero) return;
     $$('.boton-magnetico').forEach(b => {
-      const x = gsap.quickTo(b, 'x', { duration: .6, ease: 'elastic.out(1, .4)' }), y = gsap.quickTo(b, 'y', { duration: .6, ease: 'elastic.out(1, .4)' });
+      const x = gsap.quickTo(b, 'x', { duration: .8, ease: 'power3.out' }), y = gsap.quickTo(b, 'y', { duration: .8, ease: 'power3.out' });   // JESSICAKES: sin rebote elástico
       b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * .25); y((e.clientY - r.top - r.height / 2) * .35); });
       b.addEventListener('pointerleave', () => { x(0); y(0); });
     });
+  }
+
+  // JESSICAKES: en la portada, una luz sigue al puntero y deja ver más la tracería gótica del fondo (solo con ratón)
+  function luzPortada() {
+    const p = $('.portada');
+    if (!puntero || !p) return;
+    let pend = null;
+    p.addEventListener('pointermove', e => {
+      const r = p.getBoundingClientRect();
+      pend = [e.clientX - r.left, e.clientY - r.top];
+      requestAnimationFrame(() => { if (!pend) return; p.style.setProperty('--mx', pend[0] + 'px'); p.style.setProperty('--my', pend[1] + 'px'); p.classList.add('con-luz'); pend = null; });
+    });
+    p.addEventListener('pointerleave', () => p.classList.remove('con-luz'));
   }
 })();

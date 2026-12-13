@@ -37,7 +37,7 @@ window.NEGOCIO = {
     intro: "Pásate por la tienda de la calle Mulhacén o cuéntame tu idea.\nPara encargar una tarta, lo más rápido es WhatsApp.",
     foto: "img/jessica.webp",
     fotoAlt: "Jessica en su obrador, con una tarta vintage rosa y roja",
-    fotoPie: "Jessica, en el obrador de Jessicakes"      // confirmado: es Jessica
+    fotoPie: ""                                           // sin texto sobre la foto (pedido del usuario, 12/12/2026)
   },
 
   logo: "img/logo.png",                  // letras crema con borde rosa, fondo transparente
@@ -48,24 +48,25 @@ window.NEGOCIO = {
   // Punto de partida: se puede afinar con las fotos reales.
   tema: {
     portada: "#FDA25F",      // naranja de su logo y de su perfil de Instagram
-    fondo: "#FFF4E8",        // crema
-    tono: "#FFDCE8",         // rosa claro
-    superficie: "#FFFFFF",
-    tinta: "#2E0A1E",        // vino casi negro
-    suave: "#6B3D52",
-    primario: "#B80D4E",     // fucsia del delantal, oscurecido para que el texto claro se lea (6,6:1)
-    sobrePrimario: "#FFF4E8",
-    acento: "#D4115C",       // fucsia del logo (4,9:1 sobre crema)
+    fondo: "#F7F0E8",        // papel crema
+    tono: "#EFDDDD",         // rosa empolvado
+    superficie: "#FFFDFB",
+    tinta: "#1C0A12",        // vino casi negro
+    suave: "#5A4250",
+    primario: "#F71F6B",     // el rosa exacto de su logo
+    sobrePrimario: "#FFFFFF", // texto blanco sobre el rosa (pedido del usuario, 12/12/2026); da 3,9:1, por eso va en negrita
+    acento: "#F71F6B",       // el mismo rosa, solo en texto grande, iconos y rellenos (3,6:1 sobre el crema)
     sobreAcento: "#FFFFFF",
-    dorado: "#FFB547",
-    oscuro: "#1F0A15",       // el lado gótico: galería, opiniones y pie
-    sobreOscuro: "#FCE8EE",
-    radio: "22px"
+    dorado: "#C9A35A",
+    oscuro: "#160A10",       // el lado gótico: galería, opiniones y pie
+    sobreOscuro: "#F2E6EA",
+    radio: "0px"
   },
   tipografias: {
-    titulos: { familia: "Bagel Fat One", google: "Bagel+Fat+One", peso: 400, espaciado: "0", respaldo: "Georgia, serif" },
+    // Fraunces (la misma de Sweets and Cakes) para los títulos y Fruktur (fraktur con movimiento) para la primera línea de cada título
+    titulos: { familia: "Fraunces", google: "Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100", peso: 520, espaciado: "-0.025em", variacion: "\"SOFT\" 100", respaldo: "Georgia, serif" },
     texto:   { familia: "Instrument Sans", google: "Instrument+Sans:wght@400..700" },
-    acento:  { familia: "Yellowtail", google: "Yellowtail", respaldo: "cursive" }
+    acento:  { familia: "Satisfy", google: "Satisfy", peso: 400, respaldo: "cursive" }   // la caligráfica de Sweets and Cakes
   },
 
   // ---------- 1. Portada ----------
@@ -255,7 +256,8 @@ window.NEGOCIO = {
     items: [
       { autor: "Sofi R.M", texto: "Encargué mi tarta de cumpleaños en este sitio y no me arrepiento. Jessica me atendió super bien, me dio recomendaciones y me informó acerca de sus precios. Además, al rellenar el formulario te da facilidad para que le expliques cómo quieres tu tarta, tanto en decoración como en sabor. Daba pena comérsela de lo bonita que quedó. Repetiré." },
       { autor: "Angela de la Cruz", texto: "Si buscas una tarta bonita, especial y, sobre todo, buenísima, Jessicakes es un acierto seguro. … Este año me ha preparado mi tarta de cumpleaños Red Velvet y ha sido preciosa, pero es que además estaba increíblemente rica. Se nota el mimo y el cuidado que pone en cada detalle, y eso hace que sus tartas sean tan especiales." },
-      { autor: "Carol", texto: "Siempre que puedo vuelvo aquí!!! Los cupcakes de Jessie están de rechupete!! … La conocí en 2024 y siempre merece la pena repetir!!!" }
+      { autor: "Carol", texto: "Siempre que puedo vuelvo aquí!!! Los cupcakes de Jessie están de rechupete!! … La conocí en 2024 y siempre merece la pena repetir!!!" },
+      { autor: "Mari Ángeles Pérez", texto: "Encargué una tarta por mi 30 cumpleaños, y la experiencia ha sido excepcional. Contactar con jessi y compartirle tu idea es muy fácil, tú la planteas en un formulario y ella te contacta con la idea y el presupuesto. La tarta estaba deliciosa, y súper esponjosa, y lo mejor de todo, vegana. Súper recomendable y sin duda repetiremos👏🏻 (tengo que probar sus famosos cupcakes)" }
     ]
   },
 
