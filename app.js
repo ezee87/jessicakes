@@ -881,6 +881,8 @@
   const ajustes = () => { ajustarTitular(); ajustarMarca(); };
   ajustes();
   letrasListas.then(() => { ajustes(); refrescar(); });
+  // Si una fuente llega tarde (móvil lento), se vuelve a medir para que el titular no se corte
+  document.fonts?.addEventListener?.('loadingdone', () => { ajustes(); refrescar(); });
   let tRes, anchoPrevio = innerWidth;
   addEventListener('resize', () => { if (innerWidth === anchoPrevio) return; anchoPrevio = innerWidth; clearTimeout(tRes); tRes = setTimeout(ajustes, 150); });
 
