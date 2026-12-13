@@ -1140,10 +1140,33 @@ html.anim .revela { clip-path: inset(100% 0 0 0 round var(--radio)); }
 @media (min-width: 901px) { .portada-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); } }
 .portada-sub { font-size: clamp(1.05rem, 1rem + .4vw, 1.3rem); line-height: 1.5; max-width: 36rem; color: var(--tinta); text-wrap: pretty; }
 .portada-acciones { flex-direction: row; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; }
+/* Nota de Google: en escritorio, tarjetita translúcida e inclinada que flota en el hueco entre el titular y el arco */
+@media (min-width: 901px) {
+  .nota-google {
+    position: absolute; z-index: 7; left: 47%; top: 4%; rotate: -6deg;
+    padding: .7rem 1.05rem; border-radius: 16px;
+    background: rgb(255 250 246 / .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / .6), 0 16px 32px -18px rgb(61 22 48 / .45);
+    animation: flota 6.5s ease-in-out -1s infinite alternate;
+    transition: rotate .4s var(--ease);
+  }
+  .nota-google:hover { rotate: 0deg; }
+  /* Compacta: la nota arriba, debajo las estrellas y el texto en dos líneas */
+  .nota-google { flex-direction: column; align-items: center; text-align: center; gap: .25rem; padding: .85rem .95rem .9rem; left: 30%; top: auto; bottom: -3%; }   /* abajo, a la derecha del botón */
+  /* Pequeña y discreta */
+  .portada .nota-google { padding: .55rem .7rem .6rem; border-radius: 12px; gap: .15rem; }
+  .nota-google b { font-size: 1.4rem; line-height: 1; }
+  .nota-google > span { display: flex; flex-direction: column; align-items: center; gap: .25rem; }
+  .nota-google svg { width: .6rem; height: .6rem; }
+  .portada .nota-google small { font-size: .68rem; max-width: 4.1rem; line-height: 1.25; }
+}
+@media (max-width: 900px) { .nota-google { order: 6; justify-self: center; } }
+@media (prefers-reduced-motion: reduce) { .nota-google { animation: none; } }
 .portada-acciones .boton { text-transform: none; letter-spacing: 0; font-size: 1rem; }
 .nota-google { padding-top: 0; border-top: 0; }
-.nota-google b { color: var(--tinta); }
-.nota-google small { color: var(--tinta); }
+/* La nota de Google en frambuesa (la del filete de los marcos), para que resalte sobre el naranja: 4,7:1 */
+.nota-google, .nota-google b, .nota-google small { color: #8E0A36; }
+.nota-google svg, .nota-google .estrellas { color: #F71F6B; fill: currentColor; }
 .portada .estrellas { color: var(--tinta); }
 .portada-bajar { color: var(--tinta); }
 

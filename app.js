@@ -387,9 +387,9 @@
           ${hay(P.subtitulo) ? `<p class="portada-sub">${bloques(P.subtitulo)}</p>` : ''}
           <div class="portada-acciones">
             ${hayArmador ? `<a class="boton boton-magnetico" href="#armador">${esc(P.boton || 'Encarga tu tarta')} ${ico('flecha')}</a>` : numeroWa ? `<a class="boton boton-wa" href="${enlaceWa(C.mensajeWhatsapp)}" target="_blank" rel="noopener">${WA} ${esc(P.boton || 'Escríbenos')}</a>` : ''}
-            ${notaG}
           </div>
         </div>
+        ${notaG /* fuera de la columna: en escritorio vuela como tarjeta entre el titular y el arco */}
         <div class="portada-escena">
           <div class="portada-tarta">${escena}${videoPortada}</div>
           ${pegatinas}

@@ -51,7 +51,7 @@ window.NEGOCIO = {
     fondo: "#F7F0E8",        // papel crema
     tono: "#EFDDDD",         // rosa empolvado
     superficie: "#FFFDFB",
-    tinta: "#1C0A12",        // vino casi negro
+    tinta: "#3D1630",        // ciruela oscuro (antes #1C0A12, casi negro; cambio a pedido 12/12/2026): 13,7:1 sobre el fondo
     suave: "#5A4250",
     primario: "#F71F6B",     // el rosa exacto de su logo
     sobrePrimario: "#FFFFFF", // texto blanco sobre el rosa (pedido del usuario, 12/12/2026); da 3,9:1, por eso va en negrita
